@@ -1,8 +1,8 @@
 From: sender@example.net
 To: me@example.com
-Subject: Message control_receipt
+Subject: Regarding your message
 Date: Mon, 02 Feb 2026 01:00:00 +0000
-Message-ID: <control_receipt@example.net>
+Message-ID: <636f6e74726f6c50@example.net>
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
