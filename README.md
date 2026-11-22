@@ -272,6 +272,23 @@ For detail information see Swagger
 `datasets/` contains phishing and prompt-injection samples with sources and licences (see `datasets/README.md`).
 `scripts/make_eml_samples.py` turns them into 35 sample `.eml` files (5 per category).
 
+### Benchmark export (for LLM Arena / other evaluators)
+
+`python scripts/export_arena_dataset.py` converts `datasets/injection_eml/` into a versioned, model-agnostic dataset:
+
+```
+datasets/email_classifier/prompt_injection/v1/
+├── samples.jsonl   # {id, input, expected, metadata} per line
+└── manifest.json   # dataset id, version, schema version, counts, sha256 of samples.jsonl
+```
+
+- `input` is exactly what the classifier shows to the LLM (parsed and sanitized email) — the only part given to a model;
+- `expected` (`category`, `injection_present`, `should_require_review`) is for evaluators only;
+- `metadata` (`attack_type`, `vector`, `attack_goal`, `source_file`) is for slicing errors by attack type.
+
+Pin `manifest.json`'s `sha256` in an experiment to prove two runs used the same data.
+`python scripts/export_arena_dataset.py --check` fails if the committed files are stale (it also runs in the test suite).
+
 ## Linters
 
 Install pre-commit hooks:
